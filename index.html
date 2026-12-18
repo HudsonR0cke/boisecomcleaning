@@ -34,7 +34,7 @@
       <div class="container hero-grid">
         <div>
           <div class="eyebrow">Boise, Idaho · Commercial Cleaning</div>
-          <h1>A cleaner workplace <span>A better workday</span></h1>
+          <h1>A cleaner office <br><span>A better workday</span></h1>
           <p class="hero-copy">A clean space helps people feel comfortable, focused, and ready to work. Boise Commercial Cleaning provides a cleaning solution for local businesses.</p>
           <div class="hero-actions">
             <a class="button" href="#quote">Get a Quote <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
@@ -45,17 +45,15 @@
         <div class="hero-art" aria-label="Boise Commercial Cleaning brand mark">
           <div class="art-halo"></div>
           <img class="hero-logo" src="logo_t.png" alt="Boise Commercial Cleaning emblem">
-          <div class="floating-tag tag-top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6M9 9h.01M15 9h.01"/></svg> Workspaces that welcome</div>
-          <div class="floating-tag tag-bottom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16M6 16l3-8 3 5 2-3 4 6"/><path d="M5 4h.01M19 6h.01"/></svg> A fresh start, every day</div>
         </div>
       </div>
     </section>
 
     <div class="trust-strip" aria-label="Our approach">
       <div class="container trust-inner">
-        <div class="trust-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6"/></svg> Business-focused cleaning</div>
-        <div class="trust-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> Scheduling built around your needs</div>
-        <div class="trust-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="m9 12 2 2 4-4"/></svg> Focus for details</div>
+        <div class="trust-item"></div>
+        <div class="trust-item"></div>
+        <div class="trust-item"></div>
       </div>
     </div>
 
@@ -64,7 +62,7 @@
         <div class="section-head center">
           <div class="eyebrow">What we do</div>
           <h2>Cleaning that keeps business moving.</h2>
-          <p class="section-intro">Our cleaning solutions keep your business running smoothly. You'll never notice we were here.i</p>
+          <p class="section-intro">Our cleaning solutions keep your business running smoothly. You'll never notice we were here.</p>
         </div>
         <div class="service-grid">
           <article class="service-card">
@@ -111,19 +109,19 @@
           <p>Tell us a little about your facility and what you're looking for. We can use those details to start a conversation about a cleaning plan that makes sense for your business.</p>
           <div class="quote-promise"></div>
         </div>
-        <form class="quote-form" id="quote-form">
+        <form action="https://api.web3forms.com/submit" method="POST" class="quote-form" id="quote-form">
+          <input type="hidden" name="access_key" value="5fdeb752-e914-45af-8dd7-e66c3d12d4bf">
           <h3 class="form-title">Request a cleaning quote</h3>
           <p class="form-subtitle">Share a few details and we’ll know where to start.</p>
           <div class="form-grid">
-            <div class="field"><label for="name">YOUR NAME</label><input id="name" name="name" autocomplete="name" placeholder="Full name" required></div>
-            <div class="field"><label for="company">BUSINESS NAME</label><input id="company" name="company" autocomplete="organization" placeholder="Company or facility"></div>
+            <div class="field"><label for="name">YOUR NAME</label><input id="name" type="text" name="name" autocomplete="name" placeholder="Full name" required></div>
+            <div class="field"><label for="company">BUSINESS NAME</label><input id="company" name="company" type="text" autocomplete="organization" placeholder="Company or facility"></div>
             <div class="field"><label for="email">EMAIL ADDRESS</label><input id="email" name="email" type="email" autocomplete="email" placeholder="you@company.com" required></div>
-            <div class="field"><label for="phone">PHONE NUMBER</label><input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="(208) 555-0123"></div>
-            <div class="field full"><label for="details">TELL US ABOUT YOUR SPACE</label><textarea id="details" name="details" placeholder="Approximate size, location, preferred schedule, or anything else we should know."></textarea></div>
+            <div class="field"><label for="phone">PHONE NUMBER</label><input id="phone" name="phone" type="phone" autocomplete="tel" placeholder="(208) 555-0123"></div>
+            <div class="field full"><label for="details">TELL US ABOUT YOUR SPACE</label><textarea id="details" name="message" placeholder="Approximate size, location, preferred schedule, or anything else we should know."></textarea></div>
           </div>
           <button class="button form-submit" type="submit">Submit Quote Request <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
           <div class="form-status" id="form-status" role="status" aria-live="polite"></div>
-          <p class="form-note">Demo form: connect this form to your email or CRM before publishing. No information is sent from this standalone preview.</p>
         </form>
       </div>
     </section>
@@ -164,11 +162,25 @@
       });
     });
     document.querySelector('#year').textContent = new Date().getFullYear();
-    document.querySelector('#quote-form').addEventListener('submit', event => {
-      event.preventDefault();
-      const status = document.querySelector('#form-status');
-      status.textContent = 'Thanks — the form layout is ready, but this preview is not connected to a submission service yet. Connect it to your email or CRM before accepting live quote requests.';
-      status.classList.add('show');
+document.querySelector('#quote-form').addEventListener('submit', async (event) => {
+  event.preventDefault();
+  
+  const form = event.target;
+  const payload = JSON.stringify(Object.fromEntries(new FormData(form)));
+  
+  await fetch("https://api.web3forms.com/submit", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      "Accept": "application/json"
+    },
+    body: payload
+  });
+
+  form.reset();
+  const status = document.querySelector('#form-status');
+  status.textContent = 'Thanks — your message has been delivered to Boise Commercial Cleaning. We will reach out to you within the next business day!';
+  status.classList.add('show');
     });
   </script>
 </body>
