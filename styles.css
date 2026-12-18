@@ -506,30 +506,26 @@ h2 {
 
 .about-visual {
     position: relative;
-    min-height: 390px;
-    display: grid;
-    place-items: center;
-    overflow: hidden;
-    border-radius: 28px;
-    background: linear-gradient(145deg, #eaf5ff, #f7fbff 55%, #e2f4fb);
+    min-height: 0;
+    display: block;
+    overflow: visible;
+    border-radius: 0;
+    background: none;
 }
 
 .about-visual::before {
-    content: "";
-    position: absolute;
-    width: 320px;
-    height: 320px;
-    border: 1px solid rgba(40,114,216,.19);
-    border-radius: 50%;
-    box-shadow: 0 0 0 30px rgba(40,114,216,.04), 0 0 0 65px rgba(37,169,215,.035);
+    display: none;
 }
 
 .about-visual img {
-    position: relative;
-    width: 220px;
-    height: 220px;
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    min-width: 0;
+    min-height: 0;
+    border-radius: 15px;
     object-fit: contain;
-    border-radius: 50%;
 }
 
 .about-content p {
@@ -944,19 +940,18 @@ h2 {
         gap: 31px;
     }
 
-    .about-visual {
-        min-height: 290px;
-    }
+.about-visual {
+    min-height: 0;
+}
 
-    .about-visual::before {
-        width: 230px;
-        height: 230px;
-    }
+.about-visual::before {
+    display: none;
+}
 
-    .about-visual img {
-        width: 165px;
-        height: 165px;
-    }
+.about-visual img {
+    width: 100%;
+    height: auto;
+}
 
     .quote-section {
         padding: 65px 0;
